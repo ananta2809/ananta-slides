@@ -13,6 +13,7 @@ interface Resp {
   reason?:          string;
   deck_id?:         string;
   pdf_url?:         string;
+  share_url?:       string;
   slide_count?:     number;
   size_kb?:         number;
   outline?:         Slide[];
@@ -198,12 +199,60 @@ export default function Home() {
                }}>
               Download PDF →
             </a>
+            {out.share_url && (
+              <a href={out.share_url} target="_blank" rel="noopener"
+                 style={{
+                   display: "inline-block",
+                   background: "transparent",
+                   color: "#a9b0bd",
+                   padding: "12px 20px",
+                   borderRadius: 10,
+                   border: "1px solid #1e242c",
+                   textDecoration: "none",
+                   fontSize: 14,
+                   marginRight: 10,
+                 }}>
+                Public share page →
+              </a>
+            )}
             <span style={{ fontSize: 12, color: "#6b7280" }}>
               {out.free_limit
                 ? `Free tier: ${out.free_used}/${out.free_limit} decks this month`
                 : "Pro plan · unlimited"}
             </span>
           </div>
+
+          {out.share_url && (
+            <div style={{
+                background: "#0a0e16", border: "1px solid #1e242c",
+                borderRadius: 10, padding: "16px 20px",
+                fontSize: 13, color: "#a9b0bd", marginBottom: 14,
+            }}>
+              💡 <strong style={{color:"#fff"}}>Share this deck</strong>
+              {" "}— anyone with the public URL can view (PDF embed +
+              share buttons). Free-tier decks expire after 1 hour;
+              upgrade to keep them for 30 days or longer.
+              <div style={{
+                  marginTop: 10, padding: "8px 12px",
+                  background: "#070a10", borderRadius: 6,
+                  fontFamily: "ui-monospace,SFMono-Regular,Menlo,monospace",
+                  fontSize: 12, color: "#dde",
+                  overflow: "auto", whiteSpace: "nowrap",
+              }}>
+                {out.share_url}
+              </div>
+              <button
+                onClick={() => navigator.clipboard.writeText(out.share_url ?? "")}
+                style={{
+                  marginTop: 8, background: "transparent",
+                  color: "#FFB400", border: "1px solid #1e242c",
+                  padding: "6px 14px", borderRadius: 6,
+                  fontSize: 12, cursor: "pointer",
+                }}>
+                Copy share link
+              </button>
+            </div>
+          )}
 
           <details>
             <summary style={{ cursor: "pointer", color: "#a9b0bd",
