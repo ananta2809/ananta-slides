@@ -93,6 +93,19 @@ export default function Home() {
         <span style={pill}>✨ 3 free decks/month, no card</span>
       </div>
 
+      <div style={{
+          margin: "20px 0 24px", maxWidth: 320,
+          marginLeft: "auto", marginRight: "auto",
+          borderRadius: 14, overflow: "hidden",
+          border: "1px solid #1e242c", background: "#0a0e16",
+      }}>
+        <video src="/slides-demo.mp4"
+               poster="/slides-demo-poster.png"
+               autoPlay muted loop playsInline
+               style={{ width: "100%", display: "block" }}
+               aria-label="ANANTA Slides demo — AI deck generator" />
+      </div>
+
       <div style={{ marginBottom: 16 }}>
         <label htmlFor="t" style={{
             display: "block", marginBottom: 6,
